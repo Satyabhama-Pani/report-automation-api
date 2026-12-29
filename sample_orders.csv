@@ -1,0 +1,11 @@
+order_id,customer,category,amount,status
+1, Ramesh Kumar ,Electronics,15000,Completed
+2,Anita Sharma, Furniture ,8500,Completed
+3,Ritika Verma,Electronics,,Completed
+4,Suresh Yadav,Grocery,1200,Completed
+5, Priya Singh ,Grocery, 950 ,Completed
+6,Amit Patel,Electronics,abc,Completed
+7,Neha Gupta,Furniture,12000,Cancelled
+8,Rahul Mehta,Electronics,7000,Completed
+9,Kavita Rao,Grocery,1500,Completed
+10,Vikash Kumar,Furniture,4500,Completed
