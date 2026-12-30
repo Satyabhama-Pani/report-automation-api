@@ -44,12 +44,14 @@
 
           <h3 class="mt-4">Category Totals</h3>
           <ul class="list-group" id="categoryList"></ul>
+          <button onclick="downloadSummary()" class="btn btn-success mt-3">Download summary CSV</button>
         </div>
       </div>
     </div>
   </div>
 
   <script>
+    let lastCategoryTotals = null;
     async function uploadFile() {
       const file = document.getElementById("fileInput").files[0];
       const errorBox = document.getElementById("error");
@@ -95,7 +97,23 @@
         item.append(name, amount);
         list.appendChild(item);
       }
+      lastCategoryTotals = data.category_totals;
       result.style.display = "block";
+    }
+    function downloadSummary() {
+      if (!lastCategoryTotals) return;
+
+      let csv = "category,total_amount\n";
+      for (const [category, total] of Object.entries(lastCategoryTotals)) {
+        csv += category + "," + total + "\n";
+      }
+
+      const blob = new Blob([csv], { type: "text/csv" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "summary_report.csv";
+      link.click();
+      URL.revokeObjectURL(link.href);
     }
   </script>
 </body>
